@@ -1,5 +1,5 @@
 // STAR CLAUDE: light-up Christmas tree star. ~300 WS2812B LEDs + Arduino Nano
-// Fan-made and non-commercial. Not affiliated with Anthropic.
+// Fan-made. Not affiliated with Anthropic.
 //
 // On power-up: a short intro, then 37 modes change by themselves every 2 seconds (AUTO_MS).
 // The selected mode and brightness are remembered after power-off.

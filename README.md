@@ -13,13 +13,16 @@
 
 ## Parts list
 
-- Arduino Nano (ATmega328P), USB Type-C. Soldered pins are not needed
-- WS2812B LED strip, 5 V, 160 LEDs/m, about 300 LEDs (≈ 1.9 m)
-- 5 V power supply. The code limits the LEDs to 1.8 A, which suits a 5 V / 2 A supply
-- 330 Ohm resistor
-- Wires
-- Push button (optional)
-- Filament in two colors, for example white and orange
+> **Affiliate links:** links marked with * are affiliate links. If you buy through them, I may earn a small commission, at no extra cost to you.
+
+| Part | What to choose |
+|---|---|
+| [WS2812B LED strip, 5 V, 5 mm wide](https://s.click.aliexpress.com/e/_c3j3J3sm)* | **160Leds**, **5m**. You need about 300 LEDs (≈ 1.9 m) |
+| [Arduino Nano compatible board, USB-C, CH340](https://s.click.aliexpress.com/e/_c30142PC)* | Soldered pins are not needed |
+| [Power supply, 5 V / 3 A](https://www.aliexpress.com/item/1005010516995696.html) | Your plug type, **DC 5V**, **3A**. ⚠️ The same page sells 12 V and 24 V versions: they will destroy the LEDs and the Nano |
+| [DC jack adapter with screw terminals, 5.5 × 2.1 mm](https://s.click.aliexpress.com/e/_c3OEcLPG)* | **Female** |
+
+Also needed: a 330 Ohm resistor, wires, filament in two colors (for example white and orange), and a push button if you want one.
 
 ## Printing
 
@@ -36,7 +39,7 @@ For two colors, load `star_body.stl` and `star_core.stl` together as **one objec
 
 ![Wiring diagram: 5 V supply, Arduino Nano and WS2812B strip](images/wiring.png)
 
-⚠️ Use a **5 V** supply only.
+⚠️ Use a **5 V** supply only. The jack adapter sits between the supply and the wires.
 
 | From | To |
 |---|---|
@@ -56,12 +59,17 @@ Upload the code over USB first. For later updates, unplug the wire from the Nano
 2. Open `code/star_claude/star_claude.ino`, choose **Arduino Nano**, upload.
 3. If your strip has a different length, change `NUM_LEDS`.
 
+If the upload fails:
+
+- The board does not show up as a port: install the CH340 driver.
+- The port is there, but the upload does not start: choose **Tools > Processor > ATmega328P (Old Bootloader)**.
+
 `MAX_MA` limits the LED current. Raise it only if your supply and wires can take it: 300 LEDs at full white can draw about 18 A.
 
 ⚠️ Some modes flash and strobe. Not for people with photosensitive epilepsy.
 
 ## Disclaimer
 
-Nothing here is for sale. This is a free, non-commercial fan project. It is not affiliated with, sponsored or endorsed by Anthropic. Claude and its logo belong to Anthropic. Build it at your own risk.
+The files are free. Some parts links are affiliate links, see the parts list. This is a fan project. It is not affiliated with, sponsored or endorsed by Anthropic. Claude and its logo belong to Anthropic. Build it at your own risk.
 
 Made by [@and_lsk](https://www.instagram.com/and_lsk/)

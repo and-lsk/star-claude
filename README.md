@@ -13,8 +13,8 @@
 
 ## Parts list
 
-- Arduino Nano (ATmega328P)
-- WS2812B LED strip, about 300 LEDs
+- Arduino Nano (ATmega328P), USB Type-C. Soldered pins are not needed
+- WS2812B LED strip, 5 V, 160 LEDs/m, about 300 LEDs (≈ 1.9 m)
 - 5 V power supply. The code limits the LEDs to 1.8 A, which suits a 5 V / 2 A supply
 - 330 Ohm resistor
 - Wires
@@ -34,16 +34,21 @@ For two colors, load `star_body.stl` and `star_core.stl` together as **one objec
 
 ## Wiring
 
+![Wiring diagram: 5 V supply, Arduino Nano and WS2812B strip](images/wiring.png)
+
 ⚠️ Use a **5 V** supply only.
 
 | From | To |
 |---|---|
 | Supply +5 V | 5 V of the strip, directly, **not** through the Nano 5V pin |
 | Supply GND | GND of the strip **and** GND of the Nano |
+| Supply +5 V | Nano 5V pin, this powers the Nano |
 | Nano D6 | 330 Ohm resistor, then DIN of the strip |
 | Nano D2 | Button, then GND (optional) |
 
 Feed power at the start, middle and end of the strip.
+
+Upload the code over USB first. For later updates, unplug the wire from the Nano 5V pin before you connect USB.
 
 ## Code
 

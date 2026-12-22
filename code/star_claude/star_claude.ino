@@ -9,14 +9,14 @@
 //   +5V of the supply -> 5V of the strip directly, NOT through the 5V pin of the Nano
 //   GND of the supply -> GND of the strip AND GND of the Nano
 //   Feed power at the start, middle and end of the strip
-//   D6 -> 330 Ohm resistor -> DIN of the strip
-//   Push button between D2 and GND (optional)
+//   D6 -> DIN of the strip
+//   NEVER connect USB while the 5 V supply is plugged in.
+//   Upload the code BEFORE soldering, or first unplug the supply AND the Nano 5V wire
 //   Current is limited in software, see MAX_MA below
 //
 // CONTROLS
-//   Button: short press = stop on this mode / next mode, hold = brightness
-//   After the last mode the auto cycle starts again
-//   From a computer (Serial Monitor, 9600 baud):
+//   None needed: modes change by themselves.
+//   From a computer (Serial Monitor, 9600 baud), before the star is assembled:
 //     a = auto, n = next, + and - = brightness, 0 = off/on
 //     modes in order: 1..9, q w e r t y u i o p, s d f h j k l, z x c v b, m , . / ; '
 //     g = calm flow,  ? = frames per second
@@ -27,7 +27,6 @@
 // ---------- SETTINGS ----------
 #define NUM_LEDS     300
 #define DATA_PIN     6
-#define BUTTON_PIN   2
 #define COLOR_ORDER  GRB
 #define RAYS         12     // number of rays around the circle
 #define AUTO_MS      2000   // how long each mode stays on, ms
@@ -571,33 +570,6 @@ void setLevel(uint8_t l) {
   Serial.println(level + 1);
 }
 
-void readButton() {
-  static bool stable = HIGH, lastRaw = HIGH, held = false;
-  static uint32_t changedAt = 0, stepAt = 0;
-  uint32_t now = millis();
-  bool raw = digitalRead(BUTTON_PIN);
-
-  if (raw != lastRaw) {
-    lastRaw = raw;
-    changedAt = now;
-  }
-  if (raw != stable && now - changedAt > 30) {   // debounce
-    stable = raw;
-    if (stable == LOW) {
-      held = false;
-      stepAt = now;
-    } else if (!held) {
-      if (isAuto) setEffect(effect);             // stop on the mode that is showing now
-      else nextEffect();
-    }
-  }
-  if (stable == LOW && now - stepAt > 700) {     // button is being held
-    held = true;
-    stepAt = now;
-    setLevel((level + 1) % LEVEL_COUNT);
-  }
-}
-
 void readSerial() {
   static const char KEYS[] = "123456789qwertyuiopsdfhjklzxcvbm,./;'";
   while (Serial.available()) {
@@ -643,7 +615,6 @@ void intro() {
 
 void setup() {
   Serial.begin(9600);
-  pinMode(BUTTON_PIN, INPUT_PULLUP);
   recall();
   FastLED.addLeds<WS2812B, DATA_PIN, COLOR_ORDER>(leds, NUM_LEDS)
     .setCorrection(TypicalLEDStrip);            // honest white and clean colors
@@ -656,7 +627,6 @@ void setup() {
 }
 
 void loop() {
-  readButton();
   readSerial();
 
   if (isAuto && millis() - effectSince >= AUTO_MS) {

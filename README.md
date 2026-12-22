@@ -22,7 +22,7 @@
 | [Power supply, 5 V / 3 A](https://www.aliexpress.com/item/1005010516995696.html) | Your plug type, **DC 5V**, **3A**. ⚠️ The same page sells 12 V and 24 V versions: they will destroy the LEDs and the Nano |
 | [DC jack adapter with screw terminals, 5.5 × 2.1 mm](https://s.click.aliexpress.com/e/_c3OEcLPG)* | **Female** |
 
-Also needed: a 330 Ohm resistor, wires, filament in two colors (for example white and orange), and a push button if you want one.
+Also needed: wires and filament in two colors (for example white and orange).
 
 ## Printing
 
@@ -46,18 +46,30 @@ For two colors, load `star_body.stl` and `star_core.stl` together as **one objec
 | Supply +5 V | 5 V of the strip, directly, **not** through the Nano 5V pin |
 | Supply GND | GND of the strip **and** GND of the Nano |
 | Supply +5 V | Nano 5V pin, this powers the Nano |
-| Nano D6 | 330 Ohm resistor, then DIN of the strip |
-| Nano D2 | Button, then GND (optional) |
+| Nano D6 | DIN of the strip |
 
 Feed power at the start, middle and end of the strip.
 
-Upload the code over USB first. For later updates, unplug the wire from the Nano 5V pin before you connect USB.
+<sub>Nano photo: © Arduino, [docs.arduino.cc](https://docs.arduino.cc/hardware/nano), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped. The wiring diagram is under the same license.</sub>
 
 ## Code
+
+> [!CAUTION]
+> **Never connect USB while the 5 V supply is plugged in.** Two power sources at once can damage the Nano or your computer.
+>
+> **Best way:** upload the code **before** you solder anything to the Nano.
+>
+> **Already soldered?** Do this in order:
+> 1. Pull the 5 V supply out of the socket.
+> 2. Disconnect the wire from the Nano **5V** pin. Otherwise the LED strip will draw its power through your USB port.
+> 3. Plug in USB and upload.
+> 4. Unplug USB, reconnect the 5V wire, then plug the supply back in.
 
 1. Install the **FastLED** library in the Arduino IDE.
 2. Open `code/star_claude/star_claude.ino`, choose **Arduino Nano**, upload.
 3. If your strip has a different length, change `NUM_LEDS`.
+
+The modes change by themselves every 2 seconds, nothing to press.
 
 If the upload fails:
 

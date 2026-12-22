@@ -11,7 +11,8 @@
 //   Solder at the start of the strip: the arrows must point away from the wires
 //   D6 -> DIN of the strip
 //   NEVER connect USB while the 5 V supply is plugged in.
-//   Upload the code BEFORE soldering, or first unplug the supply AND the Nano 5V wire
+//   Upload the code BEFORE soldering, or first unplug the supply
+//   AND take the 5V and D6 wires off the Nano
 //   Current is limited in software, see MAX_MA below
 //
 // CONTROLS

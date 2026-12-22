@@ -35,46 +35,52 @@ Also needed: wires and filament in two colors (for example white and orange).
 
 For two colors, load `star_body.stl` and `star_core.stl` together as **one object with several parts** and give each part its own color.
 
-## Wiring
+## Step 1: upload the code
 
-![Wiring diagram: 5 V supply, Arduino Nano and WS2812B strip](images/wiring.png)
-
-⚠️ Use a **5 V** supply only. The jack adapter sits between the supply and the wires.
-
-| From | To |
-|---|---|
-| Supply +5 V | 5 V of the strip, directly, **not** through the Nano 5V pin |
-| Supply GND | GND of the strip **and** GND of the Nano |
-| Supply +5 V | Nano 5V pin, this powers the Nano |
-| Nano D6 | DIN of the strip |
-
-Solder the three wires at the **start** of the strip only: the arrows on the strip must point away from the wires. Some strips use short names: G = GND, DI = DIN, + = +5V.
-
-<sub>Nano photo: © Arduino, [docs.arduino.cc](https://docs.arduino.cc/hardware/nano), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped. The wiring diagram is under the same license.</sub>
-
-## Code
+![Step 1: only USB is connected, the supply is out of the socket, the green and red wires are off the Nano](images/step1_upload.png)
 
 > [!CAUTION]
 > **Never connect USB while the 5 V supply is plugged in.** Two power sources at once can damage the Nano or your computer.
->
-> **Best way:** upload the code **before** you solder anything to the Nano.
->
-> **Already soldered?** Do this in order:
-> 1. Pull the 5 V supply out of the socket.
-> 2. Disconnect the wire from the Nano **5V** pin. Otherwise the LED strip will draw its power through your USB port.
-> 3. Plug in USB and upload.
-> 4. Unplug USB, reconnect the 5V wire, then plug the supply back in.
+
+**Best way:** upload the code **before** you solder anything. Plug in only the USB cable.
+
+**Already soldered?** Do this in order:
+
+1. Pull the 5 V supply out of the socket.
+2. Take the **red (5V)** and **green (D6)** wires off the Nano. If the red wire stays on, the LED strip pulls its power through your computer.
+3. Plug in USB and upload.
+
+How to upload:
 
 1. Install the **FastLED** library in the Arduino IDE.
 2. Open `code/star_claude/star_claude.ino`, choose **Arduino Nano**, upload.
 3. If your strip has a different length, change `NUM_LEDS`.
 
-The modes change by themselves every 2 seconds, nothing to press.
-
 If the upload fails:
 
 - The board does not show up as a port: install the CH340 driver.
 - The port is there, but the upload does not start: choose **Tools > Processor > ATmega328P (Old Bootloader)**.
+
+## Step 2: run the star
+
+![Step 2: USB is unplugged, all three wires are on the Nano, the supply is plugged in](images/step2_run.png)
+
+1. Unplug the USB cable.
+2. Connect all wires:
+
+| From | To |
+|---|---|
+| Supply + | +5V of the strip **and** 5V of the Nano |
+| Supply – | GND of the strip **and** GND of the Nano |
+| Nano D6 | DIN of the strip |
+
+3. Plug in the 5 V supply last.
+
+⚠️ Use a **5 V** supply only. The jack adapter sits between the supply and the wires.
+
+Solder the wires at the **start** of the strip only: the arrows on the strip must point away from the wires. Some strips use short names: G = GND, DI = DIN, + = +5V.
+
+The modes change by themselves every 2 seconds, nothing to press.
 
 `MAX_MA` limits the LED current. Raise it only if your supply and wires can take it: 300 LEDs at full white can draw about 18 A.
 

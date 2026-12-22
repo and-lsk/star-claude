@@ -48,7 +48,7 @@ For two colors, load `star_body.stl` and `star_core.stl` together as **one objec
 | Supply +5 V | Nano 5V pin, this powers the Nano |
 | Nano D6 | DIN of the strip |
 
-Feed power at the start, middle and end of the strip.
+Solder the three wires at the **start** of the strip only: the arrows on the strip must point away from the wires. Some strips use short names: G = GND, DI = DIN, + = +5V.
 
 <sub>Nano photo: © Arduino, [docs.arduino.cc](https://docs.arduino.cc/hardware/nano), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped. The wiring diagram is under the same license.</sub>
 

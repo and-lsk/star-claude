@@ -8,7 +8,7 @@
 // WIRING (power supply must be 5 V!)
 //   +5V of the supply -> 5V of the strip directly, NOT through the 5V pin of the Nano
 //   GND of the supply -> GND of the strip AND GND of the Nano
-//   Feed power at the start, middle and end of the strip
+//   Solder at the start of the strip: the arrows must point away from the wires
 //   D6 -> DIN of the strip
 //   NEVER connect USB while the 5 V supply is plugged in.
 //   Upload the code BEFORE soldering, or first unplug the supply AND the Nano 5V wire
